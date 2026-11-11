@@ -103,6 +103,36 @@ Run it from your app launcher or with:
 lgl-emoji-picker
 ```
 
+### NixOS
+
+The repository is a flake. Run it without installing:
+
+```bash
+nix run github:linuxgamerlife/lgl-emoji-picker
+```
+
+To install it system-wide, add the flake as an input and use its overlay:
+
+```nix
+# flake.nix
+inputs.lgl-emoji-picker.url = "github:linuxgamerlife/lgl-emoji-picker";
+```
+
+```nix
+# configuration.nix
+nixpkgs.overlays = [ inputs.lgl-emoji-picker.overlays.default ];
+environment.systemPackages = [ pkgs.lgl-emoji-picker ];
+```
+
+Without an overlay, use the package directly:
+`inputs.lgl-emoji-picker.packages.${pkgs.system}.default`. The picker copies
+through GTK while it is open, so no extra clipboard packages are needed. If
+your system has no colour emoji font, add one:
+
+```nix
+fonts.packages = [ pkgs.noto-fonts-color-emoji ];
+```
+
 The project can also be built directly from source.
 
 ---
